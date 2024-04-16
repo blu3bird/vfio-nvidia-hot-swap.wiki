@@ -85,13 +85,11 @@ In theory everything described in this guide should be possible with other servi
 
 ## Reduced Linux gaming performance
 
-When playing in Linux frames will be rendered on the dGPU and then transfered to the iGPU for displaying (known as offloading or PRIME). This produces overhead and decreases performance but there is no way around it as the dGPU has to be used as a secondary card. We can't use the dGPU as primary GPU because then we won't be unable to swap it betwen VM and host...there simply is no support for hot-unplugging a primary GPU yet.
+When playing in Linux frames will be rendered on the dGPU and then transferred to the iGPU for displaying (known as offloading or PRIME). This produces overhead and decreases performance but there is no way around it as the dGPU has to be used as a secondary card. We can't use the dGPU as primary GPU because then we won't be unable to swap it betwen VM and host...there simply is no support for hot-unplugging a primary GPU yet.
 
-You should expect a performance reduction of up to 20%* compared to using your dGPU as a primary GPU without offloading.
+How big of a performance impact you have to expect depends on various factors. Worst case is about 20%. This can be mitigated by using [gamescope](https://github.com/ValveSoftware/gamescope).
 
 Performance in Windows is not affected by this and is exactly the same as it is in a traditional VFIO gaming setup.
-
-\* Worst case when using an integrated GPU as iGPU. Using a PCIe GPU as IGPU or a [MUX](https://en.wikipedia.org/wiki/Multiplexer) (only available in laptops) greatly reduces this.
 
 # Steps
 

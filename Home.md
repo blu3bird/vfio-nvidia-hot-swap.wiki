@@ -11,33 +11,6 @@ Goal: To be able to play games in your Windows VM and - while the VM is powered 
   - 3d acceleration, cuda/optix and opencl work
 - dGPU can be assigned to the VM once all apps that use it have been stopped
 
-## TOC
-
-- [Requirements & limitations](#requirements--limitations)
-  - [Two GPUs](#two-gpus)
-  - [All monitors connected to your iGPU](#all-monitors-connected-to-your-igpu)
-  - [Working VFIO gaming setup](#working-vfio-gaming-setup)
-  - [NVIDIA dGPU and non-NVIDIA iGPU](#nvidia-dgpu-and-non-nvidia-igpu)
-  - [Xorg or Wayland](#xorg-or-wayland)
-  - [Systemd](#systemd)
-  - [Reduced Linux gaming performance](#reduced-linux-gaming-performance)
-- [Steps](#steps)
-  - [Remove dGPU isolation](#steps)
-  - [Install & configure NVIDIA drivers](#install--configure-nvidia-drivers)
-    - [Enable modesetting](#enable-modesetting)
-    - [Reboot](#reboot)
-  - [Restrict applications from using the dGPU](#reboot)
-    - [Wayland](#wayland)
-    - [Xorg](#xorg)
-    - [Regular applications](#regular-applications)
-    - [Reboot](#reboot)
-  - [Install switcheroo-control](#install-switcheroo-control)
-  - [Setup wrapper script](#setup-wrapper-script)
-    - [Workaround for unpatched switcheroo-control](#workaround-for-unpatched-switcheroo-control)
-  - [Configure libvirt hooks](#configure-libvirt-hooks)
-  - [Verification](#verification)
-- [Final words](#final-words)
-
 # Requirements & limitations
 
 ## Two GPUs
@@ -85,9 +58,9 @@ In theory everything described in this guide should be possible with other servi
 
 ## Reduced Linux gaming performance
 
-When playing in Linux frames will be rendered on the dGPU and then transferred to the iGPU for displaying (known as offloading or PRIME). This produces overhead and decreases performance but there is no way around it as the dGPU has to be used as a secondary card. We can't use the dGPU as primary GPU because then we won't be unable to swap it betwen VM and host...there simply is no support for hot-unplugging a primary GPU yet.
+When playing in Linux frames will be rendered on the dGPU and then transferred to the iGPU for displaying (known as offloading or PRIME). This produces overhead and therefore decreases performance but there is no way around it as the dGPU has to be used as a secondary card. We can't use the dGPU as primary GPU because then we won't be able to swap it between VM and host...there simply is no support for hot-unplugging a primary GPU yet.
 
-How big of a performance impact you have to expect depends on various factors. Worst case is about 20%. This can be mitigated by using [gamescope](https://github.com/ValveSoftware/gamescope).
+How big of a performance impact you have to expect depends on various factors. Worst case is about 20%. This can be mitigated greatly by using [gamescope](https://github.com/ValveSoftware/gamescope).
 
 Performance in Windows is not affected by this and is exactly the same as it is in a traditional VFIO gaming setup.
 

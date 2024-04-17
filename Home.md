@@ -48,7 +48,8 @@ If you are still on Xorg you may want to consider moving to Wayland. It has all 
 - [High dynamic range](https://en.wikipedia.org/wiki/High_dynamic_range)*
 - [Variable refresh rate](https://en.wikipedia.org/wiki/Variable_refresh_rate)*
 - [Fractional scaling](https://en.wikipedia.org/wiki/Resolution_independence)*
-- Lots of [glitches](https://github.com/ValveSoftware/steam-for-linux/issues/10313) when using an NVIDIA card as primary GPU. Which we are not affected by because we will be using the NVIDIA card as a _secondary_ GPU.
+
+And with [explicit sync](https://github.com/NVIDIA/egl-wayland/pull/104) support finally merged there is no reason not to use Wayland with NVIDIA anymore.
 
 \* Feature availabillity may vary depending on implementation.
 

@@ -60,7 +60,7 @@ In theory everything described in this guide should be possible with other servi
 
 When playing in Linux frames will be rendered on the dGPU and then transferred to the iGPU for displaying (known as offloading or PRIME). This produces overhead and therefore decreases performance but there is no way around it as the dGPU has to be used as a secondary card. We can't use the dGPU as primary GPU because then we won't be able to swap it between VM and host...there simply is no support for hot-unplugging a primary GPU yet.
 
-How big of a performance impact you have to expect depends on various factors. Worst case is about 20%. This can be mitigated greatly by using [gamescope](https://github.com/ValveSoftware/gamescope).
+How big of a performance impact you have to expect depends on various factors. Worst case is about 20%. This can be mitigated greatly by using [gamescope](https://github.com/ValveSoftware/gamescope)...which might make things worse because of various NVIDIA-related issues. Guess we will have to live with this one at least until [explicit sync](https://9to5linux.com/explicit-gpu-synchronization-for-xwayland-is-now-finally-merged-into-xorg-server) is fully supported by all components.
 
 Performance in Windows is not affected by this and is exactly the same as it is in a traditional VFIO gaming setup.
 

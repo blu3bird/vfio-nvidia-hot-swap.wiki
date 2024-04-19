@@ -321,8 +321,8 @@ unload_nvidia_modules() {
         # note: your dGPU might have a different card and renderer index
         for dev in /dev/dri/card1 /dev/dri/renderD129 /dev/nvidia0 /dev/nvidiactl /dev/nvidia-modeset /dev/nvidia-uvm /dev/nvidia-uvm-tools; do
                 if [ -c "${dev}" ]; then
-                        for cmd in $(lsof -Fc "${dev}" 2> /dev/null | grep "^c" | sed -e 's/^c//'); do
-                                echo "Card is in use by '${cmd}'." 1>&2
+                        for pid in $(lsof -Fp "${dev}" 2> /dev/null | sed -e 's/^p//'); do
+                                echo "Card is in use by '$(readlink "/proc/${pid}/exe")'." 1>&2
                                 exit 1
                         done
                 fi
